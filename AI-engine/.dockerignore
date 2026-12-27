@@ -1,0 +1,9 @@
+venv_64bit
+__pycache__
+*.md
+*.txt
+!requirements.txt
+test_*.py
+*.whl
+*.jpg
+*.bat

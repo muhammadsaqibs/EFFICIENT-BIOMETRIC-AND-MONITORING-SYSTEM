@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaceGuard EBMS</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 340px;
+      min-height: 480px;
+      background: #080c14;
+      color: white;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Glow bg ── */
+    .bg-glow {
+      position: fixed; top: -60px; left: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
+    }
+    .logo { display: flex; align-items: center; gap: 8px; }
+    .logo-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .logo-text { font-size: 14px; font-weight: 800; letter-spacing: -0.3px; }
+    .logo-sub { font-size: 9px; color: #64748b; font-weight: 500; }
+
+    /* ── Status pill ── */
+    .status-pill {
+      display: flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: 700;
+      border: 1px solid;
+    }
+    .status-pill.active { background: rgba(16,185,129,0.12); color: #10b981; border-color: rgba(16,185,129,0.3); }
+    .status-pill.paused { background: rgba(100,116,139,0.12); color: #94a3b8; border-color: rgba(100,116,139,0.3); }
+    .status-pill.locked { background: rgba(239,68,68,0.12); color: #ef4444; border-color: rgba(239,68,68,0.3); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .status-dot.pulse { animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    /* ── Sections ── */
+    #login-view, #main-view { padding: 14px; }
+
+    /* ── Login ── */
+    .login-hero { text-align: center; padding: 20px 0 24px; }
+    .login-hero .icon { font-size: 44px; margin-bottom: 12px; }
+    .login-hero h2 { font-size: 18px; font-weight: 800; color: white; margin-bottom: 4px; }
+    .login-hero p { font-size: 11px; color: #64748b; }
+    .input-group { margin-bottom: 10px; }
+    .input-group label { display: block; font-size: 10px; color: #64748b; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .input-group input {
+      width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+      color: white; font-size: 13px; outline: none; transition: border-color 0.2s;
+    }
+    .input-group input:focus { border-color: rgba(59,130,246,0.5); }
+    .btn-primary {
+      width: 100%; padding: 12px; background: #3b82f6; border: none; border-radius: 12px;
+      color: white; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: all 0.2s; margin-top: 4px;
+    }
+    .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .error-msg { color: #ef4444; font-size: 11px; text-align: center; margin-top: 8px; min-height: 16px; }
+
+    /* ── User info card ── */
+    .user-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .user-avatar {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .user-name { font-size: 13px; font-weight: 700; color: white; }
+    .user-role { font-size: 10px; color: #64748b; margin-top: 1px; }
+
+    /* ── Camera Preview Card ── */
+    .camera-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .camera-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .camera-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .camera-indicator {
+      font-size: 9px;
+      font-weight: 700;
+      color: #10b981;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .camera-frame-wrapper {
+      position: relative;
+      width: 100%;
+      height: 140px;
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .camera-frame-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+    .face-target-box {
+      position: absolute;
+      width: 90px;
+      height: 110px;
+      pointer-events: none;
+      box-sizing: border-box;
+      animation: targetPulse 2s infinite ease-in-out;
+    }
+    @keyframes targetPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    .corner {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: #3b82f6;
+      border-style: solid;
+    }
+    .corner.tl { top: 0; left: 0; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
+    .corner.tr { top: 0; right: 0; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
+    .corner.bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
+    .corner.br { bottom: 0; right: 0; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
+    .camera-hint {
+      text-align: center;
+      font-size: 9px;
+      color: #64748b;
+      margin-top: 5px;
+    }
+
+    /* ── Verification result ── */
+    .verify-card {
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+      border: 1px solid; transition: all 0.3s;
+    }
+    .verify-card.valid { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25); }
+    .verify-card.invalid { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.25); }
+    .verify-card.noface { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.25); }
+    .verify-card.waiting { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08); }
+    .verify-label { font-size: 9px; color: #64748b; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; margin-bottom: 4px; }
+    .verify-status { display: flex; align-items: center; gap: 8px; }
+    .verify-icon { font-size: 20px; }
+    .verify-text { font-size: 13px; font-weight: 800; }
+    .verify-conf { font-size: 10px; color: #94a3b8; margin-top: 1px; }
+    .verify-time { font-size: 9px; color: #475569; margin-top: 1px; }
+
+    /* ── Stats row ── */
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .stat-box {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 8px 10px; text-align: center;
+    }
+    .stat-val { font-size: 18px; font-weight: 900; }
+    .stat-val.green { color: #10b981; }
+    .stat-val.red { color: #ef4444; }
+    .stat-lbl { font-size: 9px; color: #64748b; margin-top: 2px; font-weight: 500; }
+
+    /* ── Action buttons ── */
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+    .btn-action {
+      padding: 8px; border-radius: 8px; border: 1px solid; font-size: 11px;
+      font-weight: 600; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; gap: 4px; transition: all 0.2s;
+    }
+    .btn-verify-now {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #3b82f6;
+      color: white;
+      font-weight: 700;
+      padding: 10px;
+    }
+    .btn-verify-now:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-pause { background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.25); color: #f59e0b; }
+    .btn-pause:hover { background: rgba(245,158,11,0.2); }
+    .btn-mute { background: rgba(100,116,139,0.1); border-color: rgba(100,116,139,0.25); color: #94a3b8; }
+    .btn-mute:hover { background: rgba(100,116,139,0.2); }
+    .btn-dashboard {
+      grid-column: span 2;
+      background: rgba(59,130,246,0.12); border-color: rgba(59,130,246,0.3);
+      color: #60a5fa; padding: 8px;
+    }
+    .btn-dashboard:hover { background: rgba(59,130,246,0.2); }
+    .btn-logout {
+      grid-column: span 2; background: rgba(239,68,68,0.08);
+      border-color: rgba(239,68,68,0.2); color: #f87171; padding: 7px;
+      font-size: 10px;
+    }
+    .btn-logout:hover { background: rgba(239,68,68,0.15); }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <!-- ── Header ──────────────────────────────── -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">🛡️</div>
+      <div>
+        <div class="logo-text">FaceGuard</div>
+        <div class="logo-sub">EBMS Biometric Guard</div>
+      </div>
+    </div>
+    <div id="status-pill" class="status-pill paused">
+      <div class="status-dot"></div>
+      <span>OFFLINE</span>
+    </div>
+  </div>
+
+  <!-- ── LOGIN VIEW ───────────────────────────── -->
+  <div id="login-view">
+    <div class="login-hero">
+      <div class="icon">🛡️</div>
+      <h2>FaceGuard EBMS</h2>
+      <p>Sign in to start biometric monitoring</p>
+    </div>
+    <div class="input-group">
+      <label>Username</label>
+      <input type="text" id="login-username" placeholder="Enter username" autocomplete="username" />
+    </div>
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="login-password" placeholder="Enter password" autocomplete="current-password" />
+    </div>
+    <button class="btn-primary" id="login-btn">🔐 Access &amp; Start Monitoring</button>
+    <p class="error-msg" id="login-error"></p>
+  </div>
+
+  <!-- ── MAIN VIEW ────────────────────────────── -->
+  <div id="main-view" style="display:none;">
+    <!-- User Card -->
+    <div class="user-card">
+      <div class="user-avatar">👤</div>
+      <div>
+        <div class="user-name" id="display-username">—</div>
+        <div class="user-role">Authorized User · Monitoring Active</div>
+      </div>
+    </div>
+
+    <!-- Live Camera Feed & Framing Guide -->
+    <div class="camera-card">
+      <div class="camera-header">
+        <span class="camera-title">📹 Webcam Live Feed</span>
+        <span class="camera-indicator" id="cam-indicator">● Active</span>
+      </div>
+      <div class="camera-frame-wrapper">
+        <video id="popup-webcam" autoplay playsinline muted></video>
+        <button id="btn-grant-permission" style="display:none;position:absolute;z-index:20;background:linear-gradient(135deg, #2563eb, #7c3aed);color:white;border:none;padding:10px 16px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,0.5);">📷 Click to Enable Camera</button>
+        <div class="face-target-box" id="target-box">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+        </div>
+      </div>
+      <div class="camera-hint">Align your face inside the blue frame brackets</div>
+    </div>
+
+    <!-- Last Verification Result -->
+    <div id="verify-card" class="verify-card waiting">
+      <div class="verify-label">Last Verification</div>
+      <div class="verify-status">
+        <span class="verify-icon" id="verify-icon">⏳</span>
+        <div>
+          <div class="verify-text" id="verify-status-text">Waiting for verification...</div>
+          <div class="verify-conf" id="verify-conf">Confidence: —</div>
+          <div class="verify-time" id="verify-time">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-val green" id="stat-verified">0</div>
+        <div class="stat-lbl">✅ Verified Today</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val red" id="stat-failed">0</div>
+        <div class="stat-lbl">❌ Failed Today</div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button class="btn-action btn-verify-now" id="btn-verify-now">⚡ Verify My Face Now</button>
+      <button class="btn-action btn-pause" id="btn-pause">⏸ Pause</button>
+      <button class="btn-action btn-mute" id="btn-mute">🔊 Sound ON</button>
+      <button class="btn-action btn-dashboard" id="btn-dashboard">↗ Open Full Dashboard</button>
+      <button class="btn-action btn-logout" id="btn-logout">Sign Out &amp; Stop Monitoring</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

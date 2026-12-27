@@ -1,0 +1,17 @@
+.venv/
+ai_env_64/
+venv_64bit/
+node_modules/
+fyp/
+**/__pycache__/
+**/.pytest_cache/
+**/*.pyc
+.env*
+!.env.example
+*.zip
+*.whl
+**/uploads/
+AI-engine/encodings/
+AI-engine/debug_received_image.jpg
+AI-engine/pip_out.txt
+backend/dns_result.txt

@@ -1,0 +1,19 @@
+# Face Utils - Biometric Monitoring System Dependencies
+# ======================================================
+
+# Core face recognition and image processing
+face-recognition==1.3.0
+opencv-python
+numpy
+
+# Optional: For Flask integration
+Flask
+Flask-CORS
+
+# Optional: For advanced features
+Pillow
+# scipy (Disabled: requires 64-bit Python)
+# scikit-learn (Disabled: requires 64-bit Python)
+
+# Optional: For testing
+pytest

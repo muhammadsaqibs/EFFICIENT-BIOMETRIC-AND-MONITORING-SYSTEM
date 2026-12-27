@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FaceGuard EBMS — Camera Permission</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0b0f19;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    .icon {
+      font-size: 56px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #60a5fa, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p {
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    .btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+    .status {
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .status.success { color: #10b981; }
+    .status.error { color: #ef4444; }
+    video {
+      width: 100%;
+      height: 200px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-top: 20px;
+      display: none;
+      transform: scaleX(-1);
+      border: 2px solid #10b981;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">📷</div>
+    <h1>Enable Camera Access</h1>
+    <p>FaceGuard EBMS needs access to your webcam to perform real-time continuous face authentication.</p>
+    
+    <button id="grant-btn" class="btn">Allow Camera Permission</button>
+    <div id="status" class="status"></div>
+    <video id="preview" autoplay playsinline muted></video>
+  </div>
+
+  <script src="permission.js"></script>
+</body>
+</html>

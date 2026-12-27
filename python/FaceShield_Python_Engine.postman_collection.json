@@ -1,0 +1,234 @@
+{
+  "info": {
+    "_postman_id": "faceshield-python-engine",
+    "name": "🤖 FaceShield Python AI Engine",
+    "description": "Python Face Recognition Engine - Register & Verify API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🔐 PRODUCTION ENDPOINTS",
+      "item": [
+        {
+          "name": "1️⃣ Register Face",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image\": \"iVBORw0KGgoAAAANSUhEUgAAAAUA...[PASTE YOUR BASE64 IMAGE HERE]...\",\n  \"userId\": \"[PASTE YOUR MONGODB USER ID HERE]\",\n  \"idCardImage\": null\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5001/api/face/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "face",
+                "register"
+              ]
+            },
+            "description": "Register a user's face and create 128D encoding in MongoDB"
+          },
+          "response": []
+        },
+        {
+          "name": "2️⃣ Verify Face",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image\": \"iVBORw0KGgoAAAANSUhEUgAAAAUA...[PASTE YOUR BASE64 IMAGE HERE]...\",\n  \"userId\": \"[PASTE SAME MONGODB USER ID]\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5001/api/face/verify",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "face",
+                "verify"
+              ]
+            },
+            "description": "Verify user's face against stored encoding - Returns VALID/INVALID/NO_FACE"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🔧 UTILITY ENDPOINTS (Testing)",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5001/api/face/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "face",
+                "health"
+              ]
+            },
+            "description": "Check if Python API is running"
+          },
+          "response": []
+        },
+        {
+          "name": "Detect Faces",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image\": \"iVBORw0KGgoAAAANSUhEUgAAAAUA...[PASTE YOUR BASE64 IMAGE HERE]...\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5001/api/face/detect",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "face",
+                "detect"
+              ]
+            },
+            "description": "Detect all faces in image with bounding boxes"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Face Encoding",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image\": \"iVBORw0KGgoAAAANSUhEUgAAAAUA...[PASTE YOUR BASE64 IMAGE HERE]...\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5001/api/face/encode",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "face",
+                "encode"
+              ]
+            },
+            "description": "Get 128D face encoding from image"
+          },
+          "response": []
+        },
+        {
+          "name": "Compare Two Encodings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"encoding1\": [0.123, 0.456, 0.789, ... 128 values],\n  \"encoding2\": [0.120, 0.455, 0.790, ... 128 values]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5001/api/face/verify",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "face",
+                "verify"
+              ]
+            },
+            "description": "Low-level endpoint to compare two face encodings"
+          },
+          "response": []
+        },
+        {
+          "name": "Capture and Encode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image\": \"iVBORw0KGgoAAAANSUhEUgAAAAUA...[PASTE YOUR BASE64 IMAGE HERE]...\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5001/api/face/capture-and-encode",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "face",
+                "capture-and-encode"
+              ]
+            },
+            "description": "Capture face from image and return encoding with face marked"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
