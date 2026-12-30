@@ -17,10 +17,10 @@ const apiClient = axios.create({
 });
 
 // Create separate instance for face operations with longer timeout
-// Face recognition can take 15-30 seconds depending on image size
+// Free-tier AI services can take over 50 seconds to wake.
 const faceClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 30000,  // 30 seconds for face operations
+  timeout: 120000,
 });
 
 // Shared interceptor setup function
