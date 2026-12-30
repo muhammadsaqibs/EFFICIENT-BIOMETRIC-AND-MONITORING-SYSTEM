@@ -94,7 +94,8 @@ const UserDashboard = () => {
   const [settingsSaved, setSettingsSaved] = useState(false);
 
   // ============= REFS =============
-  const webcamRef = useRef(null);
+  const webcamRef = useRef(null);   const verificationInFlightRef = useRef(false);
+  const verificationInFlightRef = useRef(false);
   const captureIntervalRef = useRef(null);
   const logoutTimeoutRef = useRef(null);
   const audioCtxRef = useRef(null);
@@ -244,7 +245,7 @@ const UserDashboard = () => {
   useEffect(() => {
     if (!isCapturing || status === "locked" || !cameraOn) return;
 
-    const captureAndVerify = async () => {
+    const captureAndVerify = async () => {       if (verificationInFlightRef.current) return;       verificationInFlightRef.current = true;
       try {
         if (!webcamRef.current) return;
 
