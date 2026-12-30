@@ -10,6 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 COPY requirements.txt .
+ENV CMAKE_BUILD_PARALLEL_LEVEL=1
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py face_utils.py ./
