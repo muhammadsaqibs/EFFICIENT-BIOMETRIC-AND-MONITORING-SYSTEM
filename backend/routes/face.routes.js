@@ -370,13 +370,13 @@ router.post(
 // HELPER: Call Python AI Engine for Verification
 // ========================
 async function verifyFaceWithPython(file, facialEncoding) {
-  const baseUrl = process.env.PYTHON_ENGINE_URL || 'http://localhost:5001';
+  const baseUrl = process.env.PYTHON_ENGINE_URL || (process.env.NODE_ENV === 'production' ? 'https://faceshield-ai-engine.onrender.com' : 'http://localhost:5001');
   const imageBase64 = fs.readFileSync(file.path, { encoding: 'base64' });
 
   const encodeResponse = await axios.post(
     `${baseUrl}/api/face/encode`,
     { image: imageBase64 },
-    { timeout: 15000 }
+    { timeout: 90000 }
   );
 
   const encodeData = encodeResponse?.data?.data || {};
@@ -395,7 +395,7 @@ async function verifyFaceWithPython(file, facialEncoding) {
   const verifyResponse = await axios.post(
     `${baseUrl}/api/face/verify`,
     { encoding1: encoding, encoding2: facialEncoding.encoding },
-    { timeout: 15000 }
+    { timeout: 90000 }
   );
 
   const verifyData = verifyResponse?.data?.data || {};
@@ -412,13 +412,13 @@ async function verifyFaceWithPython(file, facialEncoding) {
 // HELPER: Generate Facial Encoding (Python AI)
 // ========================
 async function generateFacialEncoding(file) {
-  const baseUrl = process.env.PYTHON_ENGINE_URL || 'http://localhost:5001';
+  const baseUrl = process.env.PYTHON_ENGINE_URL || (process.env.NODE_ENV === 'production' ? 'https://faceshield-ai-engine.onrender.com' : 'http://localhost:5001');
   const imageBase64 = fs.readFileSync(file.path, { encoding: 'base64' });
 
   const encodeResponse = await axios.post(
     `${baseUrl}/api/face/encode`,
     { image: imageBase64 },
-    { timeout: 15000 }
+    { timeout: 90000 }
   );
 
   const encodeData = encodeResponse?.data?.data || {};
