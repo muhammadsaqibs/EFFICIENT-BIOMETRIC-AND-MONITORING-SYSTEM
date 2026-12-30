@@ -418,7 +418,7 @@ const UserDashboard = () => {
           return;
         }
       } catch (error) {
-        console.error("Verification error:", error);
+        verificationInFlightRef.current = false; console.error("Verification error:", error);
         console.error("Error details:", error.response?.data || error.message);
         console.error("Request method:", error.config?.method);
         console.error("Request URL:", error.config?.url);
