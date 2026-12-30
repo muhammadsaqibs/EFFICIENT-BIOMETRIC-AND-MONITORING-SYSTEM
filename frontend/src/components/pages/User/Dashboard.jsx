@@ -94,7 +94,7 @@ const UserDashboard = () => {
   const [settingsSaved, setSettingsSaved] = useState(false);
 
   // ============= REFS =============
-  const webcamRef = useRef(null);   const verificationInFlightRef = useRef(false);
+  const webcamRef = useRef(null);
   const verificationInFlightRef = useRef(false);
   const captureIntervalRef = useRef(null);
   const logoutTimeoutRef = useRef(null);
@@ -245,7 +245,7 @@ const UserDashboard = () => {
   useEffect(() => {
     if (!isCapturing || status === "locked" || !cameraOn) return;
 
-    const captureAndVerify = async () => {       if (verificationInFlightRef.current) return;       verificationInFlightRef.current = true;
+    const captureAndVerify = async () => {
       try {
         if (!webcamRef.current) return;
 
@@ -268,7 +268,7 @@ const UserDashboard = () => {
           return;
         }
 
-        const response = await faceService.verifyFace(blob, user.id);
+        verificationInFlightRef.current = true; const response = await faceService.verifyFace(blob, user.id); verificationInFlightRef.current = false;
 
         const responseTimeMs = Date.now() - startTime;
         setResponseTime(responseTimeMs);
