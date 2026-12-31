@@ -144,7 +144,7 @@ router.post(
         timestamp: new Date().toISOString(),
       });
     } catch (error) {
-      console.error('Face verification error:', error);
+      console.error('Face verification error:', { message: error.message, code: error.code, status: error.response?.status, url: error.config?.url });
 
       // Clean up uploaded file on error
       if (req.file && req.file.path) {
@@ -233,7 +233,7 @@ router.post(
         guidance: guidance || null,
       });
     } catch (error) {
-      console.error('Face registration error:', error);
+      console.error('Face registration error:', { message: error.message, code: error.code, status: error.response?.status, url: error.config?.url });
 
       // Clean up uploaded file on error
       if (req.file && req.file.path) {
