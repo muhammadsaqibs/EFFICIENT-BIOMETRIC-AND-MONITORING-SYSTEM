@@ -10,7 +10,7 @@ const initSocket = (server) => {
   ioInstance = new Server(server, {
     cors: {
       origin: (origin, callback) => {
-        if (!origin || origin.includes('localhost') || origin.includes('127.0.0.1')) {
+        if (!origin || origin.includes('localhost') || origin.includes('127.0.0.1') || origin === process.env.FRONTEND_URL) {
           callback(null, true);
         } else {
           callback(new Error('Not allowed by CORS'));
